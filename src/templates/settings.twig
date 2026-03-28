@@ -1,0 +1,49 @@
+{% import '_includes/forms.twig' as forms %}
+
+<form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('plugins/save-plugin-settings') }}
+    {{ hiddenInput('pluginHandle', 'wink') }}
+    {{ redirectInput('settings/plugins/wink') }}
+
+    {{ forms.autosuggestField({
+        label: 'Client ID' | t('wink'),
+        instructions: 'Your Wink Travel OAuth2 Client ID.' | t('wink'),
+        id: 'clientId',
+        name: 'settings[clientId]',
+        value: settings.clientId,
+        required: true,
+        autofocus: true,
+        errors: settings.getErrors('clientId')
+    }) }}
+
+    {{ forms.passwordField({
+        label: 'Client Secret' | t('wink'),
+        instructions: 'Your Wink Travel OAuth2 Client Secret. Leave blank to keep the current value.' | t('wink'),
+        id: 'clientSecret',
+        name: 'settings[clientSecret]',
+        value: settings.clientSecret ? '••••••••' : '',
+        placeholder: settings.clientSecret ? '(saved)' : '',
+        required: false,
+        errors: settings.getErrors('clientSecret')
+    }) }}
+
+    {{ forms.selectField({
+        label: 'Environment' | t('wink'),
+        instructions: 'Choose the Wink Travel environment to connect to.' | t('wink'),
+        id: 'environment',
+        name: 'settings[environment]',
+        value: settings.environment,
+        options: [
+            { value: 'production', label: 'Production' | t('wink') },
+            { value: 'staging',    label: 'Staging'    | t('wink') }
+        ],
+        errors: settings.getErrors('environment')
+    }) }}
+
+    <hr>
+
+    <div class="buttons">
+        <input type="submit" class="btn submit" value="{{ 'Save' | t('app') }}">
+    </div>
+</form>

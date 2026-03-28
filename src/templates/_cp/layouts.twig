@@ -1,0 +1,45 @@
+{% extends '_layouts/cp.twig' %}
+
+{% set title = 'Wink Layouts' | t('wink') %}
+
+{% block content %}
+
+{% if error %}
+    <div class="pane" style="border-left: 4px solid #DA5A47; padding: 1em;">
+        <strong>{{ 'Error' | t('app') }}:</strong> {{ error }}
+    </div>
+{% elseif layouts is empty %}
+    <div class="pane">
+        <p>{{ 'No layouts found. Check your Wink credentials and try refreshing.' | t('wink') }}</p>
+    </div>
+{% else %}
+    <table class="data fullwidth">
+        <thead>
+            <tr>
+                <th>{{ 'Identifier' | t('wink') }}</th>
+                <th>{{ 'Name' | t('wink') }}</th>
+                <th>{{ 'Type' | t('wink') }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for layout in layouts %}
+            <tr>
+                <td><code>{{ layout.identifier }}</code></td>
+                <td>{{ layout.name }}</td>
+                <td>{{ layout.type }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endif %}
+
+<hr>
+
+<form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('wink/layouts/refresh') }}
+    {{ redirectInput('wink/layouts') }}
+    <input type="submit" class="btn" value="{{ 'Refresh Cache' | t('wink') }}">
+</form>
+
+{% endblock %}

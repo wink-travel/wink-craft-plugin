@@ -1,0 +1,16 @@
+{% if layouts is empty %}
+    <div class="pane" style="border-left: 3px solid #DA5A47; padding: .5em 1em;">
+        {{ 'No Wink layouts available. Check the plugin settings.' | t('wink') }}
+    </div>
+{% else %}
+    <div class="select">
+        <select id="{{ field.handle }}" name="fields[{{ field.handle }}]">
+            {% for option in layouts %}
+                <option
+                    value="{{ option.value }}"
+                    {{ value == option.value ? 'selected' : '' }}
+                >{{ option.label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+{% endif %}

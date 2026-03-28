@@ -1,0 +1,16 @@
+# Composer
+/vendor/
+composer.lock
+
+# Codeception generated files
+tests/_support/_generated/
+tests/_output/
+
+# Environment files
+.env.testing.local
+.env
+
+# IDE
+.idea/
+.vscode/
+*.DS_Store

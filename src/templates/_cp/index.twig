@@ -1,0 +1,108 @@
+{% extends '_layouts/cp.twig' %}
+{% import '_includes/forms.twig' as forms %}
+
+{% set title = 'Wink Travel' | t('wink') %}
+{% set selectedSubnavItem = 'settings' %}
+
+{% block content %}
+
+<form method="post" accept-charset="UTF-8">
+    {{ csrfInput() }}
+    {{ actionInput('wink/settings/save') }}
+    {{ redirectInput('wink') }}
+
+    <div class="field">
+        <div class="heading">
+            <label for="clientId">{{ 'Client ID' | t('wink') }}</label>
+            <div class="instructions"><p>{{ 'Your Wink Travel OAuth2 Client ID.' | t('wink') }}</p></div>
+        </div>
+        <div class="input ltr">
+            <input
+                id="clientId"
+                class="text fullwidth"
+                type="text"
+                name="settings[clientId]"
+                value="{{ settings.clientId }}"
+                autocomplete="off"
+                required
+            >
+        </div>
+        {% if settings.getErrors('clientId') %}
+            <ul class="errors">
+                {% for error in settings.getErrors('clientId') %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <div class="heading">
+            <label for="clientSecret">{{ 'Client Secret' | t('wink') }}</label>
+            <div class="instructions">
+                <p>{{ 'Your Wink Travel OAuth2 Client Secret. Leave blank to keep the current value.' | t('wink') }}</p>
+            </div>
+        </div>
+        <div class="input ltr">
+            <input
+                id="clientSecret"
+                class="text fullwidth"
+                type="password"
+                name="settings[clientSecret]"
+                value="{{ settings.clientSecret ? '••••••••' : '' }}"
+                autocomplete="new-password"
+            >
+        </div>
+        {% if settings.getErrors('clientSecret') %}
+            <ul class="errors">
+                {% for error in settings.getErrors('clientSecret') %}
+                    <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+
+    <div class="field">
+        <div class="heading">
+            <label for="environment">{{ 'Environment' | t('wink') }}</label>
+            <div class="instructions"><p>{{ 'Choose the Wink Travel environment.' | t('wink') }}</p></div>
+        </div>
+        <div class="input ltr">
+            <div class="select">
+                <select id="environment" name="settings[environment]">
+                    <option value="production" {{ settings.environment == 'production' ? 'selected' : '' }}>
+                        {{ 'Production' | t('wink') }}
+                    </option>
+                    <option value="staging" {{ settings.environment == 'staging' ? 'selected' : '' }}>
+                        {{ 'Staging' | t('wink') }}
+                    </option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <div class="buttons">
+        <input type="submit" class="btn submit" value="{{ 'Save' | t('app') }}">
+    </div>
+</form>
+
+{% if settings.clientId %}
+<hr>
+<h2>{{ 'API Status' | t('wink') }}</h2>
+<p>
+    {{ 'CDN URL' | t('wink') }}: <code>{{ settings.cdnBaseUrl }}</code><br>
+    {{ 'IAM URL' | t('wink') }}: <code>{{ settings.iamBaseUrl }}</code><br>
+    {{ 'API URL' | t('wink') }}: <code>{{ settings.apiBaseUrl }}</code>
+</p>
+
+<form method="post" accept-charset="UTF-8" style="display:inline">
+    {{ csrfInput() }}
+    {{ actionInput('wink/layouts/refresh') }}
+    {{ redirectInput('wink') }}
+    <input type="submit" class="btn" value="{{ 'Refresh Layout Cache' | t('wink') }}">
+</form>
+{% endif %}
+
+{% endblock %}
